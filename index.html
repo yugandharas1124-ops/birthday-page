@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Only For Sheth 💕</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:#ffe6f0;
+    text-align:center;
+    overflow-x:hidden;
+    color:#8b004f;
+    position:relative;
+}
+
+/* PASSWORD LOCK SCREEN */
+#lockScreen{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:#ffc2d1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:1000;
+}
+
+input,button{
+    padding:12px 20px;
+    border-radius:25px;
+    border:none;
+    margin:8px;
+}
+
+button{
+    background:#ff4d88;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* MAIN CONTENT */
+.container{
+    padding:20px;
+    display:none;
+    position:relative;
+    z-index:1;
+}
+
+/* SLIDER */
+.slider{
+    width:90%;
+    max-width:400px;
+    margin:20px auto;
+    position:relative;
+    overflow:hidden;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    background:white;
+    aspect-ratio:4/3;
+}
+
+.slider img{
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:auto;
+    height:100%;
+    max-width:100%;
+    transform:translate(-50%, -50%);
+    opacity:0;
+    transition:opacity 1s ease-in-out;
+    border-radius:15px;
+    object-fit:cover;
+}
+
+.slider img.active{
+    opacity:1;
+    z-index:1;
+}
+
+/* LETTER */
+#letter{
+    max-width:90%;
+    margin:auto;
+    background:white;
+    padding:15px;
+    border-radius:20px;
+    min-height:160px;
+    white-space:pre-line;
+    font-size:1.1em;
+    line-height:1.5em;
+}
+
+/* CANDLE */
+.candle{
+    font-size:60px;
+    cursor:pointer;
+    margin:10px 0;
+}
+
+/* LOVE MESSAGE */
+#loveMessage{
+    font-size:2em;
+    margin-top:20px;
+    display:none;
+    color:#ff0066;
+    animation:fadeIn 2s ease-in-out;
+}
+
+/* FLOATING HEARTS */
+.heart{
+    position:fixed;
+    bottom:-20px;
+    animation:float 8s linear infinite;
+    z-index:0; /* behind text */
+}
+
+@keyframes float{
+    to{transform:translateY(-110vh);opacity:0;}
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+/* FIREWORKS */
+.firework{
+    position:fixed;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    left:50%;
+    top:50%;
+    z-index:2; /* on top of everything */
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD LOCK SCREEN -->
+<div id="lockScreen">
+    <h2>🔐 Only For Sheth 💕</h2>
+    <input type="password" id="password" placeholder="Enter Password">
+    <button onclick="unlock()">Enter</button>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container" id="main">
+
+<h1>Happy 24th Birthday My Baby 🎂💍</h1>
+
+<!-- IMAGE SLIDER -->
+<div class="slider">
+    <img src="photo1.jpg" class="active">
+    <img src="photo2.jpg">
+    <img src="photo3.jpg">
+</div>
+
+<!-- TYPEWRITER LETTER -->
+<h2>💌 My Heart To Yours</h2>
+<p id="letter"></p>
+
+<!-- CANDLE -->
+<h2>🎂 Blow The Candle</h2>
+<div class="candle" onclick="blowCandle()">🕯️</div>
+
+<!-- LOVE MESSAGE -->
+<div id="loveMessage">I LOVE YOU ❤️</div>
+
+</div>
+
+<script>
+
+/* ===== PASSWORD LOCK ===== */
+function unlock(){
+    if(document.getElementById("password").value==="sheth24"){
+        document.getElementById("lockScreen").style.display="none";
+        document.getElementById("main").style.display="block";
+        startTyping();
+        startSlider();
+    }else{
+        alert("Wrong password baby 🥺");
+    }
+}
+
+/* ===== IMAGE SLIDER ===== */
+function startSlider(){
+    let slides=document.querySelectorAll(".slider img");
+    let index=0;
+    setInterval(()=>{
+        slides[index].classList.remove("active");
+        index=(index+1)%slides.length;
+        slides[index].classList.add("active");
+    },3500);
+}
+
+/* ===== TYPEWRITER LETTER ===== */
+const text=`My Sheth ❤️
+
+Today you turn 24...
+But to me, you are more than a number.
+
+You are my calm in chaos,
+my comfort in sadness,
+my happiness in every moment.
+
+Loving you feels soft,
+safe,
+and forever.
+
+I don’t just want today with you…
+I want every birthday,
+every dream,
+every lifetime.
+
+You are my heart.
+You are my home.
+You are my always.
+
+Happy Birthday, my forever 💍💕`;
+
+let i=0;
+function startTyping(){
+    if(i<text.length){
+        document.getElementById("letter").innerHTML+=text.charAt(i);
+        i++;
+        setTimeout(startTyping,35);
+    }
+}
+
+/* ===== BLOW CANDLE + FIREWORKS ===== */
+function blowCandle(){
+    document.querySelector(".candle").innerHTML="💨";
+    fireworks();
+
+    setTimeout(()=>{
+        document.getElementById("loveMessage").style.display="block";
+    },1500);
+}
+
+/* FIREWORKS FUNCTION */
+function fireworks(){
+    const colors=["#ff004f","#ff8fab","#ffd60a","#00f5d4","#ff7b00","#9d4edd"];
+    for(let i=0;i<120;i++){
+        const fw=document.createElement("div");
+        fw.className="firework";
+        fw.style.background=colors[Math.floor(Math.random()*colors.length)];
+        document.body.appendChild(fw);
+
+        const angle=Math.random()*2*Math.PI; // radians
+        const distance=Math.random()*250;
+        fw.animate([
+            {transform:"translate(0,0)",opacity:1},
+            {transform:`translate(${Math.cos(angle)*distance}px,${Math.sin(angle)*distance}px)`,opacity:0}
+        ],{duration:1200});
+
+        setTimeout(()=>fw.remove(),1200);
+    }
+}
+
+/* ===== FLOATING HEARTS ===== */
+setInterval(()=>{
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="💕";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+15)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),8000);
+},400);
+
+</script>
+</body>
+</html>
