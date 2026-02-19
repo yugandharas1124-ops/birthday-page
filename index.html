@@ -14,9 +14,10 @@ body{
     overflow-x:hidden;
     color:#8b004f;
     position:relative;
+    transition: background 2s;
 }
 
-/* PASSWORD LOCK SCREEN */
+/* LOCK SCREEN */
 #lockScreen{
     position:fixed;
     width:100%;
@@ -41,9 +42,17 @@ button{
     color:white;
     font-weight:bold;
     cursor:pointer;
+    transition:all 0.3s ease;
+    box-shadow:0 4px 10px rgba(0,0,0,0.15);
 }
 
-/* MAIN CONTENT */
+button:hover{
+    background:#ff1a75;
+    transform:scale(1.05);
+    box-shadow:0 6px 18px rgba(0,0,0,0.25);
+}
+
+/* MAIN */
 .container{
     padding:20px;
     display:none;
@@ -109,7 +118,22 @@ button{
     margin-top:20px;
     display:none;
     color:#ff0066;
-    animation:fadeIn 2s ease-in-out;
+    text-shadow:
+        0 0 10px #ff4d88,
+        0 0 20px #ff4d88,
+        0 0 40px #ff0066;
+}
+
+/* FIREWORK */
+.firework{
+    position:fixed;
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    left:50%;
+    top:50%;
+    transform:translate(-50%, -50%);
+    z-index:2;
 }
 
 /* FLOATING HEARTS */
@@ -117,34 +141,63 @@ button{
     position:fixed;
     bottom:-20px;
     animation:float 8s linear infinite;
-    z-index:0; /* behind text */
+    z-index:0;
+    font-size:20px;
 }
 
 @keyframes float{
-    to{transform:translateY(-110vh);opacity:0;}
+    0% {transform:translateY(0) translateX(0); opacity:1;}
+    50% {transform:translateY(-55vh) translateX(15px);}
+    100% {transform:translateY(-110vh) translateX(-10px); opacity:0;}
 }
 
-@keyframes fadeIn{
-    from{opacity:0;}
-    to{opacity:1;}
+/* HEARTBEAT */
+@keyframes heartbeat{
+    0%,100% {transform:scale(1);}
+    25% {transform:scale(1.1);}
+    50% {transform:scale(1.2);}
+    75% {transform:scale(1.1);}
+}
+.heartbeat{
+    animation: heartbeat 1s infinite;
 }
 
-/* FIREWORKS */
-.firework{
+/* MINI NOTES */
+.miniNote{
     position:fixed;
-    width:6px;
-    height:6px;
-    border-radius:50%;
-    left:50%;
-    top:50%;
-    z-index:2; /* on top of everything */
+    bottom:-20px;
+    font-size:16px;
+    color:#ff4d88;
+    opacity:0.8;
+    animation: floatNote 8s linear forwards;
+}
+@keyframes floatNote{
+    to {transform:translateY(-110vh) translateX(10px); opacity:0;}
+}
+
+/* OPEN WHEN MESSAGES */
+#secretMessage{
+    transition:opacity 0.6s ease-in-out;
+    opacity:0;
+}
+#secretMessage.show{
+    opacity:1;
+}
+
+/* SHAKE */
+@keyframes shake{
+    0%{transform:translateX(0);}
+    25%{transform:translateX(-5px);}
+    50%{transform:translateX(5px);}
+    75%{transform:translateX(-5px);}
+    100%{transform:translateX(0);}
 }
 </style>
 </head>
 
 <body>
 
-<!-- PASSWORD LOCK SCREEN -->
+<!-- LOCK SCREEN -->
 <div id="lockScreen">
     <h2>🔐 Only For Sheth 💕</h2>
     <input type="password" id="password" placeholder="Enter Password">
@@ -154,43 +207,58 @@ button{
 <!-- MAIN CONTENT -->
 <div class="container" id="main">
 
-<h1>Happy 24th Birthday My Baby 🎂💍</h1>
+<h1>Happy 24th Birthday My Baby ❤️🤗😘</h1>
 
-<!-- IMAGE SLIDER -->
 <div class="slider">
     <img src="photo1.jpg" class="active">
     <img src="photo2.jpg">
     <img src="photo3.jpg">
 </div>
 
-<!-- TYPEWRITER LETTER -->
 <h2>💌 My Heart To Yours</h2>
 <p id="letter"></p>
 
-<!-- CANDLE -->
-<h2>🎂 Blow The Candle</h2>
+<h2>🕯 Make A Wish</h2>
 <div class="candle" onclick="blowCandle()">🕯️</div>
 
-<!-- LOVE MESSAGE -->
 <div id="loveMessage">I LOVE YOU ❤️</div>
+
+<h2>💝 Open When...</h2>
+<button onclick="showSecret(1)">You feel sad</button>
+<button onclick="showSecret(2)">You miss me</button>
+<button onclick="showSecret(3)">When we’re together</button>
+
+<p id="secretMessage" style="margin-top:15px; font-size:1.1em;"></p>
 
 </div>
 
+<audio id="bgMusic" loop>
+    <source src="your-song.mp3" type="audio/mpeg">
+</audio>
+
 <script>
 
-/* ===== PASSWORD LOCK ===== */
+/* PASSWORD */
 function unlock(){
     if(document.getElementById("password").value==="sheth24"){
         document.getElementById("lockScreen").style.display="none";
         document.getElementById("main").style.display="block";
+
+        const music = document.getElementById("bgMusic");
+        music.volume = 0.6;
+        music.play().catch(()=>{});
+
         startTyping();
         startSlider();
     }else{
         alert("Wrong password baby 🥺");
+        const lock=document.getElementById("lockScreen");
+        lock.style.animation="shake 0.4s";
+        setTimeout(()=>lock.style.animation="",400);
     }
 }
 
-/* ===== IMAGE SLIDER ===== */
+/* SLIDER */
 function startSlider(){
     let slides=document.querySelectorAll(".slider img");
     let index=0;
@@ -201,51 +269,51 @@ function startSlider(){
     },3500);
 }
 
-/* ===== TYPEWRITER LETTER ===== */
+/* TYPEWRITER */
 const text=`My Sheth ❤️
 
-Today you turn 24...
-But to me, you are more than a number.
+You are my calm,
+my happiness,
+my forever.
 
-You are my calm in chaos,
-my comfort in sadness,
-my happiness in every moment.
+Every second with you feels special.
+And I promise to love you more
+every day of our lives.
 
-Loving you feels soft,
-safe,
-and forever.
-
-I don’t just want today with you…
-I want every birthday,
-every dream,
-every lifetime.
-
-You are my heart.
-You are my home.
-You are my always.
-
-Happy Birthday, my forever 💍💕`;
+Happy Birthday, my heart 💕`;
 
 let i=0;
 function startTyping(){
     if(i<text.length){
         document.getElementById("letter").innerHTML+=text.charAt(i);
         i++;
-        setTimeout(startTyping,35);
+        setTimeout(startTyping, 50);
     }
 }
 
-/* ===== BLOW CANDLE + FIREWORKS ===== */
+/* CANDLE */
 function blowCandle(){
     document.querySelector(".candle").innerHTML="💨";
     fireworks();
 
     setTimeout(()=>{
-        document.getElementById("loveMessage").style.display="block";
+        const loveMsg = document.getElementById("loveMessage");
+        loveMsg.style.display="block";
+        loveMsg.classList.add("heartbeat");
     },1500);
+
+    setTimeout(()=>{
+        const proposal = confirm("Will you be with me every day, every second, every minute? 💍❤️");
+        if(proposal){
+            document.body.style.background="#ffccd9"; // soft pink
+            alert("You just made my heart the happiest place in the world 😭💕");
+        }else{
+            alert("Too late… I’m never letting you go 😌❤️");
+        }
+    },3000);
 }
 
-/* FIREWORKS FUNCTION */
+/* FIREWORKS */
 function fireworks(){
     const colors=["#ff004f","#ff8fab","#ffd60a","#00f5d4","#ff7b00","#9d4edd"];
     for(let i=0;i<120;i++){
@@ -254,10 +322,11 @@ function fireworks(){
         fw.style.background=colors[Math.floor(Math.random()*colors.length)];
         document.body.appendChild(fw);
 
-        const angle=Math.random()*2*Math.PI; // radians
+        const angle=Math.random()*2*Math.PI;
         const distance=Math.random()*250;
+
         fw.animate([
-            {transform:"translate(0,0)",opacity:1},
+            {transform:"translate(-50%,-50%)",opacity:1},
             {transform:`translate(${Math.cos(angle)*distance}px,${Math.sin(angle)*distance}px)`,opacity:0}
         ],{duration:1200});
 
@@ -265,7 +334,25 @@ function fireworks(){
     }
 }
 
-/* ===== FLOATING HEARTS ===== */
+/* OPEN WHEN */
+function showSecret(type){
+    const msg=document.getElementById("secretMessage");
+    msg.classList.remove("show");
+
+    if(type===1){
+        msg.innerHTML="When you feel sad, come sit next to me. I’ll never let your tears fall alone ❤️<br><br>🤍 Tightest hug 🤍";
+    }
+    if(type===2){
+        msg.innerHTML="If you miss me, remember how we laugh and hold hands. I’m always yours 💕<br><br>🤍 One hug away 🤍";
+    }
+    if(type===3){
+        msg.innerHTML="When we’re together, everything feels right. It’s just you and me 💍<br><br>✨ You are my peace ✨";
+    }
+
+    setTimeout(()=>msg.classList.add("show"),50);
+}
+
+/* FLOATING HEARTS */
 setInterval(()=>{
     const heart=document.createElement("div");
     heart.className="heart";
@@ -275,6 +362,16 @@ setInterval(()=>{
     document.body.appendChild(heart);
     setTimeout(()=>heart.remove(),8000);
 },400);
+
+/* MINI FLOATING NOTES */
+setInterval(()=>{
+    const note = document.createElement("div");
+    note.className="miniNote";
+    note.innerHTML="I love you ❤️";
+    note.style.left=Math.random()*100+"vw";
+    document.body.appendChild(note);
+    setTimeout(()=>note.remove(),8000);
+},5000);
 
 </script>
 </body>
